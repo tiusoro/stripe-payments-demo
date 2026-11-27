@@ -8,6 +8,8 @@ Built by [Anthony Usoro](https://github.com/tiusoro), **Stripe Certified Associa
 ([verify](https://www.credential.net/faaa26d1-e8dc-46f4-94a0-89a928371731)) and creator of the
 [Stripe Made Simple](https://www.youtube.com/watch?v=72GP6kTIdNk&list=PLIsQU56WFbYs) series.
 
+⭐ **If this project helped you, please give it a star — it helps others find it.**
+
 ![tests](https://github.com/tiusoro/stripe-payments-demo/actions/workflows/tests.yml/badge.svg)
 
 ## What this shows
