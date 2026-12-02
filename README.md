@@ -4,6 +4,9 @@ A small, well-tested **Stripe integration in Python (FastAPI)** showing how to t
 one-off payments, subscriptions with a free trial, signature-verified webhooks, duplicate-safe processing,
 idempotent retries and refunds. Runs in **Stripe test mode only**.
 
+The demo is a small **Stripe Made Simple Store** selling two products: a **Starter Guide (PDF)** for a
+$15 one-off payment, and a **Pro Monthly** plan at $9/month after a 7-day free trial.
+
 Built by [Anthony Usoro](https://github.com/tiusoro), **Stripe Certified Associate Architect**
 ([verify](https://www.credential.net/faaa26d1-e8dc-46f4-94a0-89a928371731)) and creator of the
 [Stripe Made Simple](https://www.youtube.com/watch?v=72GP6kTIdNk&list=PLIsQU56WFbYs) series.
@@ -27,13 +30,14 @@ Built by [Anthony Usoro](https://github.com/tiusoro), **Stripe Certified Associa
 | Our order ID in Stripe metadata | `metadata.order_id` | Easy reconciliation between Stripe and our database |
 | Delayed payment methods handled | `async_payment_succeeded / failed` | Bank debits are only "paid" when Stripe confirms |
 | Full and partial refunds | `/admin` | Refund status is updated from `charge.refunded` webhooks |
+| Store-style UI built with no outside files | `app/main.py` (`STYLE`, `BOOK_COVER`) | The page looks like a real shop and loads nothing from other sites |
 | Automated tests (no real keys needed) | `tests/`, GitHub Actions | Every push is checked |
 
 ## Screenshots
 
-| Shop | Stripe Checkout with 7-day trial |
+| Stripe Made Simple Store | Stripe Checkout with 7-day trial |
 |---|---|
-| ![Shop](docs/screenshots/1-shop.png) | ![Checkout](docs/screenshots/2-checkout-trial.png) |
+| ![Stripe Made Simple Store](docs/screenshots/1-shop.png) | ![Checkout](docs/screenshots/2-checkout-trial.png) |
 
 | Subscription started: status **trialing** | Customer cancelled in the portal: status updated by webhook |
 |---|---|
@@ -89,7 +93,8 @@ These are the exact steps used on Windows with VS Code and Git Bash (they work t
    ```bash
    uvicorn app.main:app --reload
    ```
-7. Open http://localhost:8000 and pay with test card **4242 4242 4242 4242** (any future date, any CVC).
+7. Open http://localhost:8000. Click **Buy now** on the Starter Guide, or **Start free trial** on Pro Monthly,
+   and pay with test card **4242 4242 4242 4242** (any future date, any CVC).
    Then open `/admin`: one-off orders turn **paid**, trials show **trialing**. Try a partial refund, and cancel a
    trial from **Manage my subscription** to see it turn **canceled**.
 
